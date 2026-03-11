@@ -1,0 +1,18 @@
+﻿@using System.Security.Claims
+
+<h1>Bienvenido</h1>
+
+<ul>
+    <li>Name: @Context.User.Identity.Name</li>
+    <li>Oficio: @Context.User.FindFirst(ClaimTypes.Role)?.Value</li>
+    <li>Salario: @Context.User.FindFirst("Salario")?.Value</li>
+    <li>Departamento: @Context.User.FindFirst("Dept")?.Value</li>
+</ul>
+<h4>Todos los Claims del usuario</h4>
+<ul>
+    @foreach (Claim claim in Context.User.Claims)
+    {
+        <li>@claim.Type: <b>@claim.Value</b></li>
+    }
+</ul>
+
