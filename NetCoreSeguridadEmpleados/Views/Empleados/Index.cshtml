@@ -50,6 +50,8 @@
             </td>
             <td>
                 <a asp-asp-controller="Empleados" asp-action="Details" asp-route-id="@item.IdEmpleado">Details</a>
+                    <a asp-asp-controller="Empleados" asp-action="DeleteEmpleado" asp-route-id="@item.IdEmpleado">Eliminar</a>
+                    <a asp-asp-controller="Empleados" asp-action="DeleteEmpleadoAll" asp-route-id="@item.IdEmpleado">Eliminar Subordinados</a>
             </td>
         </tr>
 }

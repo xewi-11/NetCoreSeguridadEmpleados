@@ -39,5 +39,22 @@ namespace NetCoreSeguridadEmpleados.Repositories
             Empleado empleado = await this.context.Empleados.FirstOrDefaultAsync(z => z.Apellido == apellido && z.IdEmpleado == idEmpleado);
             return empleado;
         }
+        public async Task DeleteEmpleadosAsync(int id)
+        {
+            Empleado emp= await this.context.Empleados.FirstOrDefaultAsync(e => e.IdEmpleado == id);
+             this.context.Empleados.Remove(emp);
+            await this.context.SaveChangesAsync();
+        }
+        public async Task<bool> FindSubordinadosAsync(int id)
+        {
+            bool subs = await this.context.Empleados.AnyAsync(e => e.Dir == id);
+            return subs;
+        }
+        public async Task DeleteAllEmpleadosAsync(int id)
+        {
+            List<Empleado> emp = await this.context.Empleados.Where(e => e.IdEmpleado == id).ToListAsync();
+            this.context.Empleados.RemoveRange(emp);
+            await this.context.SaveChangesAsync();
+        }
     }
 }
